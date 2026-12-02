@@ -20,7 +20,7 @@
     <h4>Details:</h4>
     <ul>
         <li>Category: <a href="{% url 'auctions:category' auction.category %}">{{ auction.category }}</a></li>
-        <li>Listed by: <a href="{% url 'auctions:user' auction.user.username %}">{{ auction.user.username }}</a></li>
+        <li>Listed by: <a href="{% url 'auctions:profile' auction.user.username %}">{{ auction.user.username }}</a></li>
     </ul>
     {% if user.is_authenticated %}
         <h4>Actions:</h4>

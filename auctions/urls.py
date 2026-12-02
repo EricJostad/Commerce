@@ -19,5 +19,5 @@ urlpatterns = [
     path("categories", views.categories, name="categories"),
     path("categories/<str:category>",
          views.category_listings, name="category"),
-    path("user/<str:username>", views.user_profile, name="user"),
+    path("user/<str:username>", views.profile, name="profile")
 ]

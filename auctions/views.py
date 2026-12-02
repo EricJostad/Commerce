@@ -164,10 +164,10 @@ def watchlist(request):
     })
 
 
-def user_profile(request, username):
-    user = User.objects.get(username=username)
-    return render(request, "auctions/user.html", {
-        "user": user
+def profile(request, username):
+    profile = User.objects.get(username=username)
+    return render(request, "auctions/profile.html", {
+        "profile": profile,
     })
 
 
