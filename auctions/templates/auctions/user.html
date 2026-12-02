@@ -1,9 +1,16 @@
 {% extends "auctions/layout.html" %}
 
 {% block title %}
-    <h2>{{ user.username }}'s Profile</h2>
+    User Profile
 {% endblock %}
 
 {% block body %}
+    <h4>Contact Information</h4>
+    <ul>
+        <li>Username: {{ user.username }}</li>
+        <li>Email: {{ user.email }}</li>
+    </ul>
+    <h4>{{ user.username }}'s active listings:</h4>
     TODO
+    <ul>
 {% endblock %}
