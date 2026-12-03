@@ -21,7 +21,7 @@
     <ul>
         <li>Category: <a href="{% url 'auctions:category' auction.category %}">{{ auction.category }}</a></li>
         {% if auction.user == user %}
-            <li>Listed by you</li>
+            <li>Listed by <a href="{% url 'auctions:profile' user.username %}">you</a></li>
         {% else %}
             <li>Listed by: <a href="{% url 'auctions:profile' auction.user.username %}">{{ auction.user.username }}</a></li>
         {% endif %}
