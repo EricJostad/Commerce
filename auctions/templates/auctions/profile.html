@@ -11,7 +11,16 @@
         <li>Email: {{ profile.email }}</li>
     </ul>
     <h4>{{ profile.username }}'s active listings:</h4>
-    TODO
-    <ul>
-    </ul>
+    {% if auctions %}
+        <ul>
+            {% for auction in auctions %}
+                <li>
+                    <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
+                    <img src="{{ auction.image_url }}" width="100">
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No active listings.</p>
+    {% endif %}
 {% endblock %}

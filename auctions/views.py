@@ -166,8 +166,10 @@ def watchlist(request):
 
 def profile(request, username):
     profile = get_object_or_404(User, username=username)
+    auctions = Auction.objects.filter(user=profile)
     return render(request, "auctions/profile.html", {
         "profile": profile,
+        "auctions": auctions
     })
 
 
