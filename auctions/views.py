@@ -146,6 +146,13 @@ def delete_listing(request, auction_id):
     return HttpResponseRedirect(reverse("auctions:index"))
 
 
+def close_listing(request, auction_id):
+    auction = Auction.objects.get(pk=auction_id)
+    auction.is_active = False
+    auction.save()
+    return HttpResponseRedirect(reverse("auctions:index"))
+
+
 def watchlist(request):
     add_item = request.POST.get("add")
     remove_item = request.POST.get("remove")
