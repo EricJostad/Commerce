@@ -21,6 +21,7 @@ class Auction(models.Model):
     image_url = models.URLField(blank=True)
     category = models.CharField(
         max_length=64)
+    is_active = models.BooleanField(default=True)
 
 
 class Bid(models.Model):
