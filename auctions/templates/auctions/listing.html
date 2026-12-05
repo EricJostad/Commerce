@@ -86,7 +86,11 @@
             <img src="{{ auction.image_url }}" alt="Image of a {{ auction.title }}" width="300">
         {% endif %}
         {% if highest_bid %}
-            <p>Winning Bid: ${{ highest_bid.bid_amount }} by <a href="{% url 'auctions:profile' highest_bid.user.username %}">{{ highest_bid.user.username }}</a></p>
+            {% if highest_bid.user == user %}
+                <p>Winning Bid: ${{ highest_bid.bid_amount }} by <a href="{% url 'auctions:profile' highest_bid.user.username %}">you</a></p>
+            {% else %}
+                <p>Winning Bid: ${{ highest_bid.bid_amount }} by <a href="{% url 'auctions:profile' highest_bid.user.username %}">{{ highest_bid.user.username }}</a></p>
+            {% endif %}
         {% else %}
             <p>No bids were placed on this listing.</p>
         {% endif %}
