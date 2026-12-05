@@ -4,19 +4,21 @@
     <h2>Active Listings</h2>
     <ul>
         {% for auction in auctions %}
-            <li>
-                <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
-                <img src="{{ auction.image_url }}" width="100">
-                <p>{{ auction.description }}</p>
-                    {% if auction.highest_bid %}
-                        <p>Current Bid: ${{ auction.highest_bid.bid_amount }}</p>
-                    {% else %}
-                        <p>Starting Bid: ${{ auction.starting_bid }}</p>
-                    {% endif %}
-                ---------------------------------
-            </li>
-        {% empty %}
-            <li>No active listings.</li>
+            {% if auction.is_active %}
+                <li>
+                    <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
+                    <img src="{{ auction.image_url }}" width="100">
+                    <p>{{ auction.description }}</p>
+                        {% if auction.highest_bid %}
+                            <p>Current Bid: ${{ auction.highest_bid.bid_amount }}</p>
+                        {% else %}
+                            <p>Starting Bid: ${{ auction.starting_bid }}</p>
+                        {% endif %}
+                    ---------------------------------
+                </li>
+            {% endif %}
+            {% empty %}
+                <li>No active listings.</li>
         {% endfor %}
     </ul>
 {% endblock %}
