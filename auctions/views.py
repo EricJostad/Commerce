@@ -147,6 +147,15 @@ def delete_listing(request, auction_id):
 
 
 def close_listing(request, auction_id):
+    listing_winner = Bid.objects.filter(
+        auction=auction_id).order_by('-bid_amount').first()
+    if listing_winner:
+        closed_auction = ClosedAuction(
+            auction=Auction.objects.get(pk=auction_id),
+            winner=listing_winner.user,
+            winning_bid=listing_winner.bid_amount
+        )
+        closed_auction.save()
     auction = Auction.objects.get(pk=auction_id)
     auction.is_active = False
     auction.save()
