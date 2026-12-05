@@ -11,7 +11,7 @@ from .util import CATEGORIES
 
 
 def index(request):
-    auctions = Auction.objects.all()
+    auctions = Auction.objects.filter(is_active=True)
     for auction in auctions:
         highest_bid = Bid.objects.filter(
             auction=auction).order_by('-bid_amount').first()
