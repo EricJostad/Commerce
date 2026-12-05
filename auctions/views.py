@@ -174,9 +174,11 @@ def watchlist(request):
 def profile(request, username):
     profile = get_object_or_404(User, username=username)
     auctions = Auction.objects.filter(user=profile)
+    closed_auctions = ClosedAuction.objects.filter(winner=profile)
     return render(request, "auctions/profile.html", {
         "profile": profile,
-        "auctions": auctions
+        "auctions": auctions,
+        "closed_auctions": closed_auctions
     })
 
 

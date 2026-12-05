@@ -23,4 +23,18 @@
     {% else %}
         <p>No active listings.</p>
     {% endif %}
+    <h4>{{ profile.username }}'s won listings:</h4>
+    {% if closed_auctions %}
+        <ul>
+            {% for closed_auction in closed_auctions %}
+                <li>
+                    <a href="{% url 'auctions:listing' closed_auction.auction.id closed_auction.auction.title %}">{{ closed_auction.auction.title }}</a>
+                    <img src="{{ closed_auction.auction.image_url }}" width="100">
+                    <p>Winning Bid: ${{ closed_auction.winning_bid }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No won listings.</p>
+    {% endif %}
 {% endblock %}
