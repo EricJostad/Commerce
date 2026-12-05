@@ -23,7 +23,7 @@
     {% else %}
         <p>No active listings.</p>
     {% endif %}
-    <h4>{{ profile.username }}'s won listings:</h4>
+    <h4>{{ profile.username }}'s won auctions:</h4>
     {% if closed_auctions %}
         <ul>
             {% for closed_auction in closed_auctions %}
@@ -35,6 +35,6 @@
             {% endfor %}
         </ul>
     {% else %}
-        <p>No won listings.</p>
+        <p>No auctions won yet.</p>
     {% endif %}
 {% endblock %}
