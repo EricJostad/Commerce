@@ -31,6 +31,13 @@ class Bid(models.Model):
         max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
 
 
+class ClosedAuction(models.Model):
+    auction = models.ForeignKey(Auction, on_delete=models.CASCADE)
+    winner = models.ForeignKey(User, on_delete=models.CASCADE)
+    winning_bid = models.DecimalField(
+        max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
+
+
 class Comment(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     auction = models.ForeignKey(Auction, on_delete=models.CASCADE)
