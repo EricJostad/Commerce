@@ -10,7 +10,11 @@
         <li>Username: {{ profile.username }}</li>
         <li>Email: {{ profile.email }}</li>
     </ul>
-    <h4>{{ profile.username }}'s listings:</h4>
+    {% if profile == user %}
+        <h4>Your active listings:</h4>
+    {% else %}
+        <h4>{{ profile.username }}'s active listings:</h4>
+    {% endif %}
     {% if auctions %}
         <ul>
             {% for auction in auctions %}
@@ -23,7 +27,11 @@
     {% else %}
         <p>No active listings.</p>
     {% endif %}
-    <h4>{{ profile.username }}'s won auctions:</h4>
+    {% if profile == user %}
+        <h4>Your won auctions:</h4>
+    {% else %}
+        <h4>{{ profile.username }}'s won auctions:</h4>
+    {% endif %}
     {% if closed_auctions %}
         <ul>
             {% for closed_auction in closed_auctions %}
