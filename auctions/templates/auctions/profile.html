@@ -5,19 +5,20 @@
 {% endblock %}
 
 {% block body %}
-    <h4>Contact Information</h4>
+    <h2><strong>Contact Information</strong></h2>
     <ul>
         <li>Username: {{ profile.username }}</li>
         <li>Email: {{ profile.email }}</li>
     </ul>
     {% if profile == user %}
-        <h4>Your active listings:</h4>
+        <h2><strong>Your listings</strong></h2>
     {% else %}
-        <h4>{{ profile.username }}'s active listings:</h4>
+        <h2><strong>{{ profile.username }}'s listings</strong></h2>
     {% endif %}
-    {% if auctions %}
+    <h4>Active:</h4>
+    {% if open_auctions %}
         <ul>
-            {% for auction in auctions %}
+            {% for auction in open_auctions %}
                 <li>
                     <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
                     <img src="{{ auction.image_url }}" width="100">
@@ -27,18 +28,31 @@
     {% else %}
         <p>No active listings.</p>
     {% endif %}
+    <h4>Closed: </h4>
+    {% if closed_auctions %}
+        <ul>
+            {% for auction in closed_auctions %}
+                <li>
+                    <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
+                    <img src="{{ auction.image_url }}" width="100">
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No closed listings.</p>
+    {% endif %}
     {% if profile == user %}
         <h4>Your won auctions:</h4>
     {% else %}
         <h4>{{ profile.username }}'s won auctions:</h4>
     {% endif %}
-    {% if closed_auctions %}
+    {% if won_auctions %}
         <ul>
-            {% for closed_auction in closed_auctions %}
+            {% for won_auction in won_auctions %}
                 <li>
-                    <a href="{% url 'auctions:listing' closed_auction.auction.id closed_auction.auction.title %}">{{ closed_auction.auction.title }}</a>
-                    <img src="{{ closed_auction.auction.image_url }}" width="100">
-                    <p>Winning Bid: ${{ closed_auction.winning_bid }}</p>
+                    <a href="{% url 'auctions:listing' won_auction.auction.id won_auction.auction.title %}">{{ won_auction.auction.title }}</a>
+                    <img src="{{ won_auction.auction.image_url }}" width="100">
+                    <p>Winning Bid: ${{ won_auction.winning_bid }}</p>
                 </li>
             {% endfor %}
         </ul>
