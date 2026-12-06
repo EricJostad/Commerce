@@ -15,31 +15,18 @@
     {% else %}
         <h2><strong>{{ profile.username }}'s listings</strong></h2>
     {% endif %}
-    <h4>Active:</h4>
-    {% if open_auctions %}
+    {% if auctions %}
         <ul>
-            {% for auction in open_auctions %}
+            {% for auction in auctions %}
                 <li>
                     <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
                     <img src="{{ auction.image_url }}" width="100">
+                    <p>Status: {% if auction.is_active %}<strong>Active</strong>{% else %}<strong>Closed</strong>{% endif %}</p>
                 </li>
             {% endfor %}
         </ul>
     {% else %}
-        <p>No active listings.</p>
-    {% endif %}
-    <h4>Closed: </h4>
-    {% if closed_auctions %}
-        <ul>
-            {% for auction in closed_auctions %}
-                <li>
-                    <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
-                    <img src="{{ auction.image_url }}" width="100">
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>No closed listings.</p>
+        <p>No listings yet.</p>
     {% endif %}
     {% if profile == user %}
         <h4>Your won auctions:</h4>
