@@ -96,6 +96,7 @@ def listing(request, auction_id, auction_title):
                 bid.user = request.user
                 bid.auction = auction
                 bid.save()
+                return HttpResponseRedirect(reverse("auctions:listing", args=[auction_id, auction_title]))
         if comment_form.is_valid():
             if comment_form.cleaned_data["content"].strip() == "":
                 comment_form.add_error(
