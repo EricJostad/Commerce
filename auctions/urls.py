@@ -3,6 +3,9 @@ from django.urls import path
 
 from . import views
 
+
+# URL configuration for the auctions app. Defines URL patterns for app views. Specifically, it includes routes for the index page, login, logout, register, listing details, create listing, watchlist, delete listing, close listing, categories, category listings, and user profile.
+# # Each URL pattern is associated with a specific view function in the views module.
 app_name = "auctions"
 urlpatterns = [
     path('admin/', admin.site.urls),
