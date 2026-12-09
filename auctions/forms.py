@@ -4,6 +4,7 @@ from .models import Auction, Bid, Comment
 from .util import CATEGORIES
 
 
+# Custom forms for the auctions app, separated into its own file for cleaner organization. Includes AuctionForm, BidForm, and CommentForm. Each form is a ModelForm that corresponds to its respective model and includes custom labels and widgets for better user experience.
 class AuctionForm(forms.ModelForm):
     class Meta:
         model = Auction
