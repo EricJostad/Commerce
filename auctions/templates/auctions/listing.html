@@ -31,7 +31,6 @@
             <h4>Actions:</h4>
             {% if auction.user == user %}
                 <ul>
-                    <li>Edit Listing</li>
                     <li><a href="{% url 'auctions:close_listing' auction.id %}">Close Listing</a></li>
                     <li><a href="{% url 'auctions:delete_listing' auction.id %}">Delete Listing</a></li>
                 </ul>
