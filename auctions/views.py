@@ -10,6 +10,7 @@ from .forms import AuctionForm, BidForm, CommentForm
 from .util import CATEGORIES
 
 
+# Index view that displays all active auctions. It retrieves all active auctions from the database, along with their highest bids, and renders them in the index template.
 def index(request):
     auctions = Auction.objects.filter(is_active=True)
     for auction in auctions:
@@ -21,6 +22,8 @@ def index(request):
     })
 
 
+# Login view that handles user authentication. It processes POST requests to authenticate users based on their username and password, and redirects them to the index page upon successful login. If authentication fails, it displays an error message.
+# For GET requests, it simply renders the login template.
 def login_view(request):
     if request.method == "POST":
 
@@ -41,11 +44,14 @@ def login_view(request):
         return render(request, "auctions/login.html")
 
 
+# Logout view that logs out the currently authenticated user and redirects them to the index page.
 def logout_view(request):
     logout(request)
     return HttpResponseRedirect(reverse("auctions:index"))
 
 
+# Register view that handles user registration. It processes POST requests to create a new user account based on the provided username, email, and password. It ensures that the password and confirmation match, and checks for username uniqueness.
+# Upon successful registration, it logs in the new user and redirects them to the index page. If there are any errors, it displays appropriate error messages.
 def register(request):
     if request.method == "POST":
         username = request.POST["username"]
@@ -73,6 +79,8 @@ def register(request):
         return render(request, "auctions/register.html")
 
 
+# Listing view that displays the details of a specific auction listing. It retrieves the auction, its comments, and the highest bid, and renders them in the listing template.
+# It also handles POST requests for placing bids and adding comments, validating the input and saving them to the database if valid.
 def listing(request, auction_id, auction_title):
     auction = Auction.objects.get(pk=auction_id)
     comments = Comment.objects.filter(auction=auction)
@@ -125,6 +133,7 @@ def listing(request, auction_id, auction_title):
     })
 
 
+# Create listing view that allows authenticated users to create new auction listings. It displays a form for entering auction details and handles form submission, saving the new auction to the database if the form is valid.
 def create_listing(request):
     form = AuctionForm()
     if request.method == "POST":
@@ -141,12 +150,7 @@ def create_listing(request):
     })
 
 
-def delete_listing(request, auction_id):
-    auction = Auction.objects.get(pk=auction_id)
-    auction.delete()
-    return HttpResponseRedirect(reverse("auctions:index"))
-
-
+# Close listing view that allows users to close their own auction listings. It retrieves the highest bid for the specified auction, creates a ClosedAuction entry if there is a winner, and marks the auction as inactive. Finally, it redirects the user to the index page.
 def close_listing(request, auction_id):
     listing_winner = Bid.objects.filter(
         auction=auction_id).order_by('-bid_amount').first()
@@ -163,6 +167,16 @@ def close_listing(request, auction_id):
     return HttpResponseRedirect(reverse("auctions:index"))
 
 
+# Delete listing view that allows users to delete their own auction listings, if the listing has not been closed. It retrieves the specified auction by its ID and deletes it from the database, then redirects the user to the index page.
+# It is noted that this functionality can be improved in the future by adding a confirmation step before deletion to prevent accidental deletions, or by allowing deletion of closed listing without any bids(i.e. no winner).
+def delete_listing(request, auction_id):
+    auction = Auction.objects.get(pk=auction_id)
+    if auction.user == request.user and auction.is_active:
+        auction.delete()
+    return HttpResponseRedirect(reverse("auctions:index"))
+
+
+# Watchlist view that allows users to manage their watchlist. It handles adding and removing auctions from the user's watchlist based on POST requests, and displays the current watchlist for the authenticated user.
 def watchlist(request):
     add_item = request.POST.get("add")
     remove_item = request.POST.get("remove")
@@ -181,6 +195,7 @@ def watchlist(request):
     })
 
 
+# Profile view that displays a user's profile, including their active auctions and won auctions. It retrieves the specified user by username and fetches their auctions and closed auctions, rendering them in the profile template.
 def profile(request, username):
     profile = get_object_or_404(User, username=username)
     auctions = Auction.objects.filter(user=profile)
@@ -192,12 +207,14 @@ def profile(request, username):
     })
 
 
+# Categories view that displays all available auction categories. It retrieves the list of categories from the util module and renders them in the categories template.
 def categories(request):
     return render(request, "auctions/categories.html", {
         "categories": CATEGORIES
     })
 
 
+# Category listings view that displays all auctions within a specific category. It retrieves the auctions for the specified category and renders them in the category template.
 def category_listings(request, category):
     category_listings = Auction.objects.filter(category=category)
     return render(request, "auctions/category.html", {
