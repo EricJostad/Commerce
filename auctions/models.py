@@ -22,6 +22,7 @@ class Auction(models.Model):
     category = models.CharField(
         max_length=64)
     is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
 class Bid(models.Model):
