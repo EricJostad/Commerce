@@ -10,7 +10,7 @@
     {% if auction.is_active %}
         <h2>Listing: {{ auction.title }}</h2>
         {% if auction.image_url %}
-            <img class="listing-img" src="{{ auction.image_url }}" alt="Image of a {{ auction.title }}">
+            <img class="listing-img" src="{{ auction.image_url }}">
         {% endif %}
         <p>{{ auction.description }}</p>
         {% if highest_bid %}
