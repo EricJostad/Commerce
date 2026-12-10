@@ -5,9 +5,9 @@
     {% if auctions %}
         <ul>
             {% for auction in auctions %}
-                <li>
+                <li class="listing-summary">
                     <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
-                    <img src="{{ auction.image_url }}" width = "100">
+                    <img src="{{ auction.image_url }}">
                     <p>{{ auction.description }}</p>
                         {% if auction.highest_bid %}
                             <p>Current Bid: ${{ auction.highest_bid.bid_amount }}</p>
