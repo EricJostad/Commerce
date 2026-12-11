@@ -12,7 +12,7 @@ from .util import CATEGORIES
 
 # Index view that displays all active auctions. It retrieves all active auctions from the database, along with their highest bids, and renders them in the index template.
 def index(request):
-    auctions = Auction.objects.filter(is_active=True)
+    auctions = Auction.objects.filter(is_active=True).order_by('-created_at')
     for auction in auctions:
         highest_bid = Bid.objects.filter(
             auction=auction).order_by('-bid_amount').first()
@@ -189,7 +189,8 @@ def watchlist(request):
             auction = Auction.objects.get(pk=remove_item)
             Watchlist.objects.filter(
                 user=request.user, auction=auction).delete()
-    watching = Watchlist.objects.filter(user=request.user)
+    watching = Watchlist.objects.filter(
+        user=request.user).order_by('-auction__created_at')
     return render(request, "auctions/watchlist.html", {
         "watching": watching
     })
@@ -198,7 +199,8 @@ def watchlist(request):
 # Profile view that displays a user's profile, including their active auctions and won auctions. It retrieves the specified user by username and fetches their auctions and closed auctions, rendering them in the profile template.
 def profile(request, username):
     profile = get_object_or_404(User, username=username)
-    auctions = Auction.objects.filter(user=profile)
+    auctions = Auction.objects.filter(
+        user=profile).order_by('-is_active', '-created_at')
     won_auctions = ClosedAuction.objects.filter(winner=profile)
     return render(request, "auctions/profile.html", {
         "profile": profile,
