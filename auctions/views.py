@@ -216,7 +216,8 @@ def categories(request):
 
 # Category listings view that displays all auctions within a specific category. It retrieves the auctions for the specified category and renders them in the category template.
 def category_listings(request, category):
-    category_listings = Auction.objects.filter(category=category)
+    category_listings = Auction.objects.filter(
+        category=category, is_active=True)
     return render(request, "auctions/category.html", {
         "category": category,
         "category_listings": category_listings
