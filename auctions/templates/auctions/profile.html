@@ -18,11 +18,15 @@
     {% if auctions %}
         <ul>
             {% for auction in auctions %}
-                <li>
-                    <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
-                    <img src="{{ auction.image_url }}" width="100">
-                    <p>Created: {{ auction.created_at|date:"M j, Y, g:i a" }}</p>
-                    <p>Status: {% if auction.is_active %}<strong>Active</strong>{% else %}<strong>Closed</strong>{% endif %}</p>
+                <li class="listing-item">
+                    <div class="listing-image">
+                        <img src="{{ auction.image_url }}" width="100">
+                    </div>
+                    <div class="listing-details">
+                        <h3><a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a></h3>
+                        <p>Created: {{ auction.created_at|date:"M j, Y, g:i a" }}</p>
+                        <p>Status: {% if auction.is_active %}<strong>Active</strong>{% else %}<strong>Closed</strong>{% endif %}</p>
+                    </div>
                 </li>
             {% endfor %}
         </ul>
@@ -37,9 +41,12 @@
     {% if won_auctions %}
         <ul>
             {% for won_auction in won_auctions %}
-                <li>
-                    <a href="{% url 'auctions:listing' won_auction.auction.id won_auction.auction.title %}">{{ won_auction.auction.title }}</a>
-                    <img src="{{ won_auction.auction.image_url }}" width="100">
+                <li class="listing-item">
+                    <div class="listing-image">
+                        <img src="{{ won_auction.auction.image_url }}" width="100">
+                    </div>
+                    <div class="listing-details">
+                        <h3><a href="{% url 'auctions:listing' won_auction.auction.id won_auction.auction.title %}">{{ won_auction.auction.title }}</a></h3>
                     <p>Winning Bid: ${{ won_auction.winning_bid }}</p>
                 </li>
             {% endfor %}
