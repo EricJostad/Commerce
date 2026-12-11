@@ -21,6 +21,7 @@
                 <li>
                     <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
                     <img src="{{ auction.image_url }}" width="100">
+                    <p>Created: {{ auction.created_at|date:"M j, Y, g:i a" }}</p>
                     <p>Status: {% if auction.is_active %}<strong>Active</strong>{% else %}<strong>Closed</strong>{% endif %}</p>
                 </li>
             {% endfor %}
@@ -29,9 +30,9 @@
         <p>No listings yet.</p>
     {% endif %}
     {% if profile == user %}
-        <h4>Your won auctions:</h4>
+        <h3><strong>Your won auctions:</strong></h3>
     {% else %}
-        <h4>{{ profile.username }}'s won auctions:</h4>
+        <h3><strong>{{ profile.username }}'s won auctions:</strong></h3>
     {% endif %}
     {% if won_auctions %}
         <ul>
