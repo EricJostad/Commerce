@@ -2,13 +2,60 @@ body {
     padding: 10px;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-    align-items: left;
+.listing-item {
+    display: flex;
+    gap: 50px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #ffffff;
+    list-style: none;
 }
 
-.listing-img {
-    width: 300px;
-    height: 300px;
+img {
+    max-width: 200px;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+}
+
+.listing-image {
+    width: 150px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    margin-left: 20px;
+}
+
+.listing-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1;
+}
+
+.listing-details h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.listing-details p {
+    margin-bottom: 8px;
+}
+
+.timestamp {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.footer {
+    margin-top: 00px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
 }
