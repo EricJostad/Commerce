@@ -6,9 +6,15 @@
         <ul>
             {% for auction in auctions %}
                 <li class="listing-item">
-                    <div class="listing-image">
-                        <img src="{{ auction.image_url }}">
-                    </div>
+                    {% if auction.image_url %}
+                        <div class="listing-image">
+                            <img src="{{ auction.image_url }}">
+                        </div>
+                    {% else %}
+                        <div class="no-listing-image">
+                            No Image Available
+                        </div>
+                    {% endif %}
                     <div class="listing-details">
                         <h3><a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a></h3>
                         <p>{{ auction.description }}</p>

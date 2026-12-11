@@ -19,9 +19,15 @@
         <ul>
             {% for auction in auctions %}
                 <li class="listing-item">
-                    <div class="listing-image">
-                        <img src="{{ auction.image_url }}" width="100">
-                    </div>
+                    {% if auction.image_url %}
+                        <div class="listing-image">
+                            <img src="{{ auction.image_url }}">
+                        </div>
+                    {% else %}
+                        <div class="no-listing-image">
+                            No Image Available
+                        </div>
+                    {% endif %}
                     <div class="listing-details">
                         <h3><a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a></h3>
                         <p>Created: {{ auction.created_at|date:"M j, Y, g:i a" }}</p>
@@ -47,7 +53,8 @@
                     </div>
                     <div class="listing-details">
                         <h3><a href="{% url 'auctions:listing' won_auction.auction.id won_auction.auction.title %}">{{ won_auction.auction.title }}</a></h3>
-                    <p>Winning Bid: ${{ won_auction.winning_bid }}</p>
+                        <p>Winning Bid: ${{ won_auction.winning_bid }}</p>
+                    </div>
                 </li>
             {% endfor %}
         </ul>
