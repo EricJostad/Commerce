@@ -17,6 +17,8 @@ CATEGORIES = [
     "Home & Garden",
     "Jewelry",
     "Musical Instruments",
+    "Office Supplies",
+    "Pets",
     "Sports",
     "Toys",
     "Tools",
