@@ -2,15 +2,9 @@ body {
     padding: 10px;
 }
 
-.listing-item {
-    display: flex;
-    gap: 50px;
-    padding: 20px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background-color: #ffffff;
-    list-style: none;
+ul {
+    padding: 0;
+    margin: 0;
 }
 
 img {
@@ -22,14 +16,25 @@ img {
     display: block;
 }
 
+.listing-item {
+    display: flex;
+    gap: 50px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background-color: #ffffff;
+    list-style: none;
+}
+
 .listing-image {
     width: 150px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 20px;
-    margin-left: 20px;
+    margin-right: 30px;
+    margin-left: 30px;
 }
 
 .listing-details {
