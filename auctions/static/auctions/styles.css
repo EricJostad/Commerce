@@ -1,4 +1,6 @@
+html,
 body {
+    height: 100%;
     padding: 10px;
 }
 
@@ -14,6 +16,15 @@ img {
     height: auto;
     border-radius: 6px;
     display: block;
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 2px solid #ddd;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
 }
 
 .no-listing-image {
@@ -71,9 +82,8 @@ img {
     font-size: 0.9rem;
 }
 
-.footer {
-    margin-top: 00px;
-    text-align: center;
-    color: #666;
-    font-size: 0.9rem;
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
