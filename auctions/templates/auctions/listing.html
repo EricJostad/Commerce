@@ -33,6 +33,7 @@
         {% endif %}
         {% if user.is_authenticated %}
             {% if auction.user == user %}
+            <h4>Actions:</h4>
                 <ul>
                     <li><a href="{% url 'auctions:close_listing' auction.id %}">Close Listing</a></li>
                     <li><a href="{% url 'auctions:delete_listing' auction.id %}">Delete Listing</a></li>
