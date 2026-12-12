@@ -9,6 +9,19 @@
 {% block body %}
     {% if auction.is_active %}
         <h2>Listing: {{ auction.title }}</h2>
+        {% if is_watching %}
+            <form action="{% url 'auctions:watchlist' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="remove" value="{{ auction.id }}">
+                <button type="submit">Remove from Watchlist</button>
+            </form>
+        {% else %}
+            <form action="{% url 'auctions:watchlist' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="add" value="{{ auction.id }}">
+                <button type="submit">Add to Watchlist</button>
+            </form>
+        {% endif %}
         {% if auction.image_url %}
             <img class="listing-img" src="{{ auction.image_url }}">
         {% endif %}
@@ -18,17 +31,7 @@
         {% else %}
             <p>Starting Bid: ${{ auction.starting_bid }}</p>
         {% endif %}
-        <h4>Details:</h4>
-        <ul>
-            <li>Category: <a href="{% url 'auctions:category' auction.category %}">{{ auction.category }}</a></li>
-            {% if auction.user == user %}
-                <li>Listed by <a href="{% url 'auctions:profile' user.username %}">you</a></li>
-            {% else %}
-                <li>Listed by: <a href="{% url 'auctions:profile' auction.user.username %}">{{ auction.user.username }}</a></li>
-            {% endif %}
-        </ul>
         {% if user.is_authenticated %}
-            <h4>Actions:</h4>
             {% if auction.user == user %}
                 <ul>
                     <li><a href="{% url 'auctions:close_listing' auction.id %}">Close Listing</a></li>
@@ -40,22 +43,18 @@
                     {{ bid_form }}
                     <input type="hidden" name="auction_id" value="{{ auction.id }}">
                     <input type="submit" value="Place Bid">
-                </form>
-                {% if is_watching %}
-                    <form action="{% url 'auctions:watchlist' %}" method="post">
-                        {% csrf_token %}
-                        <input type="hidden" name="remove" value="{{ auction.id }}">
-                        <button type="submit">Remove from Watchlist</button>
-                    </form>
-                {% else %}
-                    <form action="{% url 'auctions:watchlist' %}" method="post">
-                        {% csrf_token %}
-                        <input type="hidden" name="add" value="{{ auction.id }}">
-                        <button type="submit">Add to Watchlist</button>
-                    </form>
-                {% endif %}
+                </form> 
             {% endif %}
         {% endif %}
+        <h4>Details:</h4>
+        <ul>
+            <li>Category: <a href="{% url 'auctions:category' auction.category %}">{{ auction.category }}</a></li>
+            {% if auction.user == user %}
+                <li>Listed by <a href="{% url 'auctions:profile' user.username %}">you</a></li>
+            {% else %}
+                <li>Listed by: <a href="{% url 'auctions:profile' auction.user.username %}">{{ auction.user.username }}</a></li>
+            {% endif %}
+        </ul>
         <h4>Comments:</h4>
         {% if comments %}
             <ul>
