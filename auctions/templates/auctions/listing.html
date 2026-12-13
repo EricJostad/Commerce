@@ -24,7 +24,7 @@
                     <p>{{ auction.description }}</p>
                 </div>
             </div>
-            <div class="listing-actions">
+            <div class="listing-page-section">
                 {% if highest_bid %}
                     <p>Current Bid: ${{ highest_bid.bid_amount }}</p>
                 {% else %}
@@ -71,14 +71,16 @@
                     {% endif %}
                 </ul>
             </div>
-            <div class="listing-comments">
+            <div class="listing-page-section">
                 <h4>Comments:</h4>
                 {% if comments %}
                     <ul>
-                        {% for comment in comments %}
-                            <p><strong>{{ comment.user.username }}:</strong></p>
-                            <p>{{ comment.content }}</p>
-                        {% endfor %}
+                        <div class="listing-comment">
+                            {% for comment in comments %}
+                                <p><strong>{{ comment.user.username }}</strong></p>
+                                <p>{{ comment.content }}</p>
+                            {% endfor %}
+                        </div>
                     </ul>
                 {% else %}
                     <p>No comments yet.</p>
@@ -111,7 +113,7 @@
                     <p>{{ auction.description }}</p>
                 </div>
             </div>
-            <div class="listing-actions">
+            <div class="listing-page-section">
                 {% if highest_bid %}
                     {% if highest_bid.user == user %}
                         <p>Winning Bid: ${{ highest_bid.bid_amount }} by <a href="{% url 'auctions:profile' highest_bid.user.username %}">you</a></p>
@@ -129,14 +131,16 @@
                     </form>
                 {% endif %}
             </div>
-            <div class="listing-comments">
+            <div class="listing-page-section">
                 <h4>Comments:</h4>
                 {% if comments %}
                     <ul>
-                        {% for comment in comments %}
-                            <p><strong>{{ comment.user.username }}:</strong></p>
-                            <p>{{ comment.content }}</p>
-                        {% endfor %}
+                        <div class="listing-comment">
+                            {% for comment in comments %}
+                                <p><strong>{{ comment.user.username }}</strong></p>
+                                <p>{{ comment.content }}</p>
+                            {% endfor %}
+                        </div>
                     </ul>
                 {% else %}
                     <p>No comments yet.</p>
