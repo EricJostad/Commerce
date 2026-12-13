@@ -5,14 +5,16 @@
 {% endblock %}
 
 {% block body %}
-    <h1>{{ category }}</h1>
-    <ul>
-        {% for auction in category_listings %}
-            <li>
-                <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
-            </li>
-        {% empty %}
-            <li>No active listings in this category.</li>
-        {% endfor %}
-    </ul>
+    <div>
+        <h1>{{ category }}</h1>
+        <ul>
+            {% for auction in category_listings %}
+                <li>
+                    <a href="{% url 'auctions:listing' auction.id auction.title %}">{{ auction.title }}</a>
+                </li>
+            {% empty %}
+                <li>No active listings in this category.</li>
+            {% endfor %}
+        </ul>
+    </div>
 {% endblock %}

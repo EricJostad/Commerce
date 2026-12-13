@@ -3,10 +3,12 @@
 {% block title %}Categories{% endblock %}
 
 {% block body %}
-    <h2>Categories</h2>
-    <ul>
-        {% for category in categories %}
-            <li><a href="{% url 'auctions:category' category=category %}">{{ category }}</a></li>
-        {% endfor %}
-    </ul>
+    <div>
+        <h2>Categories</h2>
+        <ul>
+            {% for category in categories %}
+                <li><a href="{% url 'auctions:category' category=category %}">{{ category }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
 {% endblock %}
