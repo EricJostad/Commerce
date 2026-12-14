@@ -7,13 +7,19 @@
     <div>
         <form action="{% url 'auctions:create_listing' %}" method="post">
             {% csrf_token %}
-            {{ form }}
-            <label for="category">Category:</label>
-            <select name="category" id="category">
-                {% for category in categories %}
-                    <option value="{{ category }}">{{ category }}</option>
-                {% endfor %}
-            </select>
+            <ul>
+                <li>{{ form.title }}</li>
+                <li>{{ form.description }}</li>
+                <li>{{ form.starting_bid }}</li>
+                <li>{{ form.image_url}}</li>
+                <li><label for="category">Select Category:</label>
+                    <br>
+                    <select name="category" id="category">
+                        {% for category in categories %}
+                            <option value="{{ category }}">{{ category }}</option>
+                        {% endfor %}
+                    </select>
+            </ul>
             <br><input type="submit" value="Create Listing"><br>
         </form>
     </div>

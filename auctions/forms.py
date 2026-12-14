@@ -10,18 +10,30 @@ class AuctionForm(forms.ModelForm):
         model = Auction
         fields = ["title", "description",
                   "starting_bid", "image_url"]
-        labels = {
-            "title": "Title",
-            "description": "Description",
-            "starting_bid": "Starting Bid",
-            "image_url": "Image URL",
-        }
         widgets = {
-            "title": forms.TextInput(attrs={"placeholder": "Enter auction title"}),
-            "description": forms.Textarea(attrs={"minlength": "20", "maxlength": "1000", "placeholder": "Enter auction description"}),
-            "starting_bid": forms.NumberInput(attrs={"min": "0.01", "step": "0.01", "placeholder": "Enter starting bid $"}),
-            "image_url": forms.URLInput(attrs={"placeholder": "Optional image URL here"}),
-            "category": forms.Select(choices=CATEGORIES)
+            "title": forms.TextInput(attrs={
+                "class": "auction-input",
+                "placeholder": "Enter auction title"
+            }),
+            "description": forms.Textarea(
+                attrs={
+                    "class": "auction-textarea",
+                    "minlength": "20",
+                    "maxlength": "1000",
+                    "placeholder": "Enter auction description"
+                }),
+            "starting_bid": forms.NumberInput(
+                attrs={
+                    "class": "auction-input",
+                    "min": "0.01",
+                    "step": "0.01",
+                    "placeholder": "Enter starting bid $"
+                }),
+            "image_url": forms.URLInput(
+                attrs={
+                    "class": "auction-input",
+                    "placeholder": "Optional image URL here"
+                })
         }
 
 
@@ -33,7 +45,12 @@ class BidForm(forms.ModelForm):
             "bid_amount": "",
         }
         widgets = {
-            "bid_amount": forms.NumberInput(attrs={"min": "0.01", "step": "0.01", "placeholder": "Enter your bid $"}),
+            "bid_amount": forms.NumberInput(
+                attrs={
+                    "min": "0.01",
+                    "step": "0.01",
+                    "placeholder": "Enter your bid $"
+                })
         }
 
 
@@ -45,5 +62,9 @@ class CommentForm(forms.ModelForm):
             "content": "",
         }
         widgets = {
-            "content": forms.Textarea(attrs={"minlength": "1", "maxlength": "500", "placeholder": "Join the conversation..."})
+            "content": forms.Textarea(
+                attrs={
+                    "minlength": "1",
+                    "maxlength": "500",
+                    "placeholder": "Join the conversation..."})
         }
