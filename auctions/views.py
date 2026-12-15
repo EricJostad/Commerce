@@ -117,6 +117,7 @@ def listing(request, auction_id, auction_title):
                 comment.user = request.user
                 comment.auction = auction
                 comment.save()
+                return HttpResponseRedirect(reverse("auctions:listing", args=[auction_id, auction_title]))
     if request.user.is_authenticated:
         is_watching = Watchlist.objects.filter(
             user=request.user, auction=auction).exists()
