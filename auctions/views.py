@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError
 from django.http import HttpResponse, HttpResponseRedirect, request
 from django.shortcuts import render, get_object_or_404
@@ -45,6 +46,7 @@ def login_view(request):
 
 
 # Logout view that logs out the currently authenticated user and redirects them to the index page.
+@login_required
 def logout_view(request):
     logout(request)
     return HttpResponseRedirect(reverse("auctions:index"))
@@ -135,6 +137,7 @@ def listing(request, auction_id, auction_title):
 
 
 # Create listing view that allows authenticated users to create new auction listings. It displays a form for entering auction details and handles form submission, saving the new auction to the database if the form is valid.
+@login_required
 def create_listing(request):
     form = AuctionForm()
     if request.method == "POST":
@@ -152,6 +155,7 @@ def create_listing(request):
 
 
 # Close listing view that allows users to close their own auction listings. It retrieves the highest bid for the specified auction, creates a ClosedAuction entry if there is a winner, and marks the auction as inactive. Finally, it redirects the user to the index page.
+@login_required
 def close_listing(request, auction_id):
     listing_winner = Bid.objects.filter(
         auction=auction_id).order_by('-bid_amount').first()
@@ -170,6 +174,7 @@ def close_listing(request, auction_id):
 
 # Delete listing view that allows users to delete their own auction listings, if the listing has not been closed. It retrieves the specified auction by its ID and deletes it from the database, then redirects the user to the index page.
 # It is noted that this functionality can be improved in the future by adding a confirmation step before deletion to prevent accidental deletions, or by allowing deletion of closed listing without any bids(i.e. no winner).
+@login_required
 def delete_listing(request, auction_id):
     auction = Auction.objects.get(pk=auction_id)
     if auction.user == request.user and auction.is_active:
@@ -178,6 +183,7 @@ def delete_listing(request, auction_id):
 
 
 # Watchlist view that allows users to manage their watchlist. It handles adding and removing auctions from the user's watchlist based on POST requests, and displays the current watchlist for the authenticated user.
+@login_required
 def watchlist(request):
     add_item = request.POST.get("add")
     remove_item = request.POST.get("remove")
