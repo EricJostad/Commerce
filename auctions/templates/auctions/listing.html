@@ -75,12 +75,12 @@
                 <h4>Comments:</h4>
                 {% if comments %}
                     <ul>
-                        <div class="listing-comment">
-                            {% for comment in comments %}
-                                <p><strong>{{ comment.user.username }}</strong></p>
-                                <p>{{ comment.content }}</p>
-                            {% endfor %}
-                        </div>
+                        {% for comment in comments %}
+                            <div class="listing-comment">
+                            <p><strong>{{ comment.user.username }}</strong></p>
+                            <p>{{ comment.content }}</p>
+                            </div>
+                        {% endfor %}
                     </ul>
                 {% else %}
                     <p>No comments yet.</p>
@@ -135,15 +135,15 @@
                 <h4>Comments:</h4>
                 {% if comments %}
                     <ul>
-                        <div class="listing-comment">
-                            {% for comment in comments %}
-                                <p><strong>{{ comment.user.username }}</strong></p>
-                                <p>{{ comment.content }}</p>
-                            {% endfor %}
-                        </div>
+                        {% for comment in comments %}
+                            <div class="listing-comment">
+                            <p><strong>{{ comment.user.username }}</strong></p>
+                            <p>{{ comment.content }}</p>
+                            </div>
+                        {% endfor %}
                     </ul>
                 {% else %}
-                    <p>No comments yet.</p>
+                    <p>No comments on this closed listing.</p>
                 {% endif %}
             <div>
         {% endif %}
